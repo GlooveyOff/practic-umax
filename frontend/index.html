@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — CRM «Юмакс»</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="login-wrap">
+    <div class="login-card">
+        <div class="brand">
+            <div class="mark">Ю</div>
+            <div class="name">Юмакс·CRM</div>
+        </div>
+        <h1>Вход в систему</h1>
+        <p class="sub">Учёт заявок приёмной комиссии</p>
+
+        <div id="error" class="form-error" style="display:none"></div>
+
+        <div class="field">
+            <label for="login">Логин</label>
+            <input id="login" type="text" autocomplete="username" placeholder="например, admin">
+        </div>
+        <div class="field">
+            <label for="password">Пароль</label>
+            <div class="pwd-row">
+                <input id="password" type="password" autocomplete="current-password" placeholder="••••••">
+                <button type="button" id="toggle">показать</button>
+            </div>
+        </div>
+        <button class="btn btn-block" id="submit">Войти</button>
+
+        <p class="hint">
+            Демо-доступы:<br>
+            <b>admin / admin</b> — администратор<br>
+            <b>sidorova_e / 12345</b> — старший менеджер<br>
+            <b>petrov_a / 12345</b> — менеджер
+        </p>
+    </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+    // если уже вошли — сразу к заявкам
+    if (getToken()) location.href = "/pages/applications.html";
+
+    const $login = document.getElementById("login");
+    const $pwd = document.getElementById("password");
+    const $err = document.getElementById("error");
+    const $btn = document.getElementById("submit");
+
+    document.getElementById("toggle").onclick = () => {
+        const show = $pwd.type === "password";
+        $pwd.type = show ? "text" : "password";
+        document.getElementById("toggle").textContent = show ? "скрыть" : "показать";
+    };
+
+    async function doLogin() {
+        $err.style.display = "none";
+        const login = $login.value.trim();
+        const password = $pwd.value;
+        if (!login || !password) {
+            $err.textContent = "Введите логин и пароль";
+            $err.style.display = "block";
+            return;
+        }
+        $btn.disabled = true; $btn.textContent = "Входим…";
+        try {
+            const data = await api("/api/auth/login", { form: { username: login, password } });
+            setSession(data.access_token, data.user);
+            location.href = "/pages/applications.html";
+        } catch (e) {
+            $err.textContent = e.detail || "Не удалось войти";
+            $err.style.display = "block";
+            $btn.disabled = false; $btn.textContent = "Войти";
+        }
+    }
+
+    $btn.onclick = doLogin;
+    [$login, $pwd].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); }));
+</script>
+</body>
+</html>
