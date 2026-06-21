@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявки — CRM «Юмакс»</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="layout" id="shell"></div>
+
+<!-- Модалка создания/редактирования заявки -->
+<div class="modal-back" id="appModal">
+    <div class="modal">
+        <div class="modal-head">
+            <h2 id="appModalTitle">Новая заявка</h2>
+            <button class="x" data-close>&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="appFormError" class="form-error" style="display:none"></div>
+            <div class="grid2">
+                <div class="field full">
+                    <label>ФИО ученика *</label>
+                    <input id="f_student" type="text">
+                </div>
+                <div class="field">
+                    <label>Класс *</label>
+                    <select id="f_grade"><option value="9">9</option><option value="10">10</option><option value="11">11</option></select>
+                </div>
+                <div class="field">
+                    <label>Телефон *</label>
+                    <input id="f_phone" type="text" placeholder="79991234567">
+                </div>
+                <div class="field">
+                    <label>ФИО родителя</label>
+                    <input id="f_parent" type="text">
+                </div>
+                <div class="field">
+                    <label>Email</label>
+                    <input id="f_email" type="text" placeholder="mail@example.ru">
+                </div>
+                <div class="field">
+                    <label>Курс</label>
+                    <select id="f_course"></select>
+                </div>
+                <div class="field">
+                    <label>Источник</label>
+                    <select id="f_source"></select>
+                </div>
+                <div class="field">
+                    <label>Статус *</label>
+                    <select id="f_status"></select>
+                </div>
+                <div class="field" id="f_manager_wrap">
+                    <label>Ответственный менеджер</label>
+                    <select id="f_manager"></select>
+                </div>
+                <div class="field">
+                    <label>Дата создания</label>
+                    <input id="f_created" type="date">
+                </div>
+                <div class="field">
+                    <label>Дата следующего контакта</label>
+                    <input id="f_next" type="date">
+                </div>
+                <div class="field full">
+                    <label>Комментарий менеджера</label>
+                    <textarea id="f_comment" rows="2"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-ghost" data-close>Отмена</button>
+            <button class="btn" id="appSave">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<!-- Подтверждение удаления -->
+<div class="modal-back" id="confirmModal">
+    <div class="modal sm">
+        <div class="modal-head"><h2>Удаление заявки</h2><button class="x" data-close>&times;</button></div>
+        <div class="modal-body"><p id="confirmText" style="margin:0">Удалить заявку?</p></div>
+        <div class="modal-foot">
+            <button class="btn btn-ghost" data-close>Отмена</button>
+            <button class="btn btn-danger" id="confirmYes">Удалить</button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/applications.js"></script>
+</body>
+</html>
