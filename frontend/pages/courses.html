@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курсы — CRM «Юмакс»</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="layout" id="shell"></div>
+
+<div class="modal-back" id="courseModal">
+    <div class="modal">
+        <div class="modal-head">
+            <h2 id="courseModalTitle">Новый курс</h2>
+            <button class="x" data-close>&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="courseFormError" class="form-error" style="display:none"></div>
+            <div class="grid2">
+                <div class="field full"><label>Название курса *</label><input id="c_name" type="text"></div>
+                <div class="field"><label>Предмет *</label><select id="c_subject"></select></div>
+                <div class="field"><label>Экзамен *</label><select id="c_exam"><option>ОГЭ</option><option>ЕГЭ</option></select></div>
+                <div class="field"><label>Класс *</label><select id="c_grade"><option>9</option><option>10</option><option>11</option></select></div>
+                <div class="field"><label>Формат *</label><select id="c_format"><option>Онлайн</option><option>Очно</option><option>Смешанный</option></select></div>
+                <div class="field"><label>Стоимость, ₽ *</label><input id="c_price" type="number" min="0" step="500"></div>
+                <div class="field"><label>Свободных мест *</label><input id="c_seats" type="number" min="0"></div>
+                <div class="field full"><label>Дата старта</label><input id="c_start" type="date"></div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-ghost" data-close>Отмена</button>
+            <button class="btn" id="courseSave">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-back" id="confirmModal">
+    <div class="modal sm">
+        <div class="modal-head"><h2>Удаление курса</h2><button class="x" data-close>&times;</button></div>
+        <div class="modal-body"><p id="confirmText" style="margin:0"></p></div>
+        <div class="modal-foot">
+            <button class="btn btn-ghost" data-close>Отмена</button>
+            <button class="btn btn-danger" id="confirmYes">Удалить</button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/courses.js"></script>
+</body>
+</html>
