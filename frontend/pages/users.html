@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пользователи — CRM «Юмакс»</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="layout" id="shell"></div>
+
+<div class="modal-back" id="userModal">
+    <div class="modal sm">
+        <div class="modal-head">
+            <h2 id="userModalTitle">Новый пользователь</h2>
+            <button class="x" data-close>&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="userFormError" class="form-error" style="display:none"></div>
+            <div class="field"><label>ФИО *</label><input id="u_name" type="text"></div>
+            <div class="field"><label>Логин *</label><input id="u_login" type="text"></div>
+            <div class="field"><label>Роль *</label><select id="u_role"></select></div>
+            <div class="field"><label id="u_pwd_label">Пароль *</label><input id="u_pwd" type="text" placeholder="мин. 4 символа"></div>
+            <label class="chk"><input type="checkbox" id="u_active" checked> Активен</label>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-ghost" data-close>Отмена</button>
+            <button class="btn" id="userSave">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-back" id="confirmModal">
+    <div class="modal sm">
+        <div class="modal-head"><h2>Удаление пользователя</h2><button class="x" data-close>&times;</button></div>
+        <div class="modal-body"><p id="confirmText" style="margin:0"></p></div>
+        <div class="modal-foot">
+            <button class="btn btn-ghost" data-close>Отмена</button>
+            <button class="btn btn-danger" id="confirmYes">Удалить</button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/users.js"></script>
+</body>
+</html>
