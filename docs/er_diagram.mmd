@@ -1,0 +1,61 @@
+erDiagram
+    roles ||--o{ users : "имеет"
+    subjects ||--o{ courses : "относится"
+    courses ||--o{ applications : "выбран в"
+    sources ||--o{ applications : "источник"
+    statuses ||--o{ applications : "статус"
+    users ||--o{ applications : "ответственный"
+
+    roles {
+        int id PK
+        string name UK
+    }
+    users {
+        int id PK
+        string full_name
+        string login UK
+        string password_hash
+        int role_id FK
+        bool is_active
+    }
+    subjects {
+        int id PK
+        string name UK
+    }
+    sources {
+        int id PK
+        string name UK
+    }
+    statuses {
+        int id PK
+        string name UK
+        string color
+        bool is_closed
+        int sort_order
+    }
+    courses {
+        int id PK
+        string name
+        int subject_id FK
+        string exam_type
+        int grade
+        string format
+        numeric price
+        date start_date
+        int free_seats
+    }
+    applications {
+        int id PK
+        date created_at
+        string student_full_name
+        int grade
+        string parent_full_name
+        string phone
+        string email
+        int course_id FK
+        int source_id FK
+        int status_id FK
+        int manager_id FK
+        date next_contact_date
+        text comment
+    }
